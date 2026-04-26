@@ -2,7 +2,7 @@ import { Thread, KV, keep } from '../lib/ext/bundle.js'
 import { DistanceMatrix } from '../lib/DistanceMatrix.js'
 import { Matrix } from '../lib/Matrix.js'
 // import { taliStream } from '../../lib/tali.parse.js'
-// import { Stream } from '../lib/stream.js'
+// import { Stream } from '../lib/Stream.js'
 import { TaliStream } from '../lib/tali.stream.js'
 import { postProgress } from '../lib/Progress.js'
 import { correlationVariants } from './lib/correlation.js'
@@ -58,7 +58,8 @@ async function getStream(settings) {
         case 'prep':
             return await TaliStream.fromString(await KV.corr)
         default:
-            let url = new URL(`../demo/threshold/${settings.data}.tsv`, import.meta.url)
+            let url = new URL(`../_data/threshold/${settings.data}.tsv`, import.meta.url)
+            // let url = new URL(`https://mdro-correlation.uni-muenster.de/data/threshold/${settings.data}.tsv`, import.meta.url)
             return await TaliStream.fromURL(url)
     }
 }

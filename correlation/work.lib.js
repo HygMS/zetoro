@@ -97,4 +97,3 @@ export function doCorrelation(input, settings) {
     Thread.post.showProgress(false)
     return output
 }
-

@@ -91,4 +91,3 @@ async function loadAll() {
     // Thread.post.table('Location Data', input.locationID.html())
     return { typingMatrix: typing.sequenceID, locationMatrix: location.locationID }
 }
-

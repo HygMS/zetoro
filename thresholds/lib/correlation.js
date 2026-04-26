@@ -67,4 +67,3 @@ export function compound(correlationRelative) {
 	}
 	return out
 }
-

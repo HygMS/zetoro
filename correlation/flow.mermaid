@@ -1,0 +1,62 @@
+graph LR
+    %% Global Styles
+    classDef process fill:#f9fafd,stroke:#333,stroke-width:1px;
+    classDef data fill:#ffffff,stroke:#333,stroke-width:1px;
+    classDef parameter fill:#fff,stroke-dasharray: 5 5;
+
+    %% Input Matrices
+    subgraph Inputs [Input Distance Matrices]
+        direction TB
+        TDM["typing distance matrix"]
+        TDDM["typing date distance matrix"]
+        CDM["clinic distance matrix"]
+        WDM["ward distance matrix"]
+        RDM["room distance matrix"]
+    end
+
+    %% Filtering and Merging Stage
+    subgraph Merging [Merging Phase]
+        direction TB
+        Merge4a["4a filtering and merging"]:::process
+        Merge4b["4b filtering and merging"]:::process
+    end
+
+    %% Connections to Merging
+    TDM --> Merge4a
+    TDDM --> Merge4a
+    CDM --> Merge4b
+    WDM --> Merge4b
+    RDM --> Merge4b
+
+    %% Merged States
+    MTDM["merged typing<br/>distance matrix"]:::data
+    MLDM["merged location<br/>distance matrix"]:::data
+
+    Merge4a --> MTDM
+    Merge4b --> MLDM
+
+    %% Correlation Stage
+    Correlation["5 correlation"]:::process
+    Params5["C<sub>loc</sub>, C<sub>gap</sub>"]:::parameter
+    
+    MTDM --> Correlation
+    MLDM --> Correlation
+    Params5 -.-> Correlation
+
+    %% Correlation Table
+    CTable["correlation table"]:::data
+    Correlation --> CTable
+
+    %% Threshold Stage
+    Threshold["6 threshold"]:::process
+    Params6["S<sub>min</sub>, C<sub>hop</sub>, T<sub>tol</sub>"]:::parameter
+
+    CTable --> Threshold
+    Params6 -.-> Threshold
+
+    %% Final Output
+    CGraph["correlation graph"]:::data
+    Threshold --> CGraph
+
+    %% Layout Adjustment: Ensuring horizontal flow
+    Inputs --> Merging --> Correlation --> Threshold --> CGraph

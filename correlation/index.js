@@ -219,4 +219,3 @@ $('form').addEventListener('submit', async (e) => {
 
 
 // let thread = await new Thread('worker.js', import.meta.url).init({ responder })
-

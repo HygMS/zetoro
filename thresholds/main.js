@@ -60,5 +60,3 @@ function percent(a, b, p = 1) {
     return (a / b * 100).toFixed(1) + '%'
 }
 
-
-

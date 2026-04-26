@@ -2,7 +2,7 @@ import { Thread, KV } from '../lib/ext/bundle.js'
 import { DistanceMatrix } from '../lib/DistanceMatrix.js'
 import { Matrix } from '../lib/Matrix.js'
 // import { taliStream } from '../../lib/tali.parse.js'
-// import { Stream } from '../lib/stream.js'
+// import { Stream } from '../lib/Stream.js'
 import { TaliStream } from '../lib/tali.stream.js'
 import { postProgress } from '../lib/Progress.js'
 
@@ -70,7 +70,8 @@ async function getStream(settings) {
         case 'prep':
             return await TaliStream.fromString(await KV.prep)
         default:
-            let url = new URL(`../demo/correlation/${settings.data}.tsv`, import.meta.url)
+            // let url = new URL(`https://mdro-correlation.uni-muenster.de/data/correlation/${settings.data}.tsv`, import.meta.url)
+            let url = new URL(`../_data/correlation/${settings.data}.tsv`, import.meta.url)
             return await TaliStream.fromURL(url)
     }
 }
@@ -157,4 +158,3 @@ export function tabline(name = 'correlation') {
     // console.log('dl ', string)
     return string
 }
-

@@ -1,5 +1,5 @@
 // import { Thread, mapValues, keep, unique } from '../lib/deps.js'
-// import { diagonalNull, ddLog, ddCountAndValidate } from '../lib/matrix.js'
+// import { diagonalNull, ddLog, ddCountAndValidate } from '../lib/Matrix.js'
 import { DistanceMatrix } from "../../../lib/DistanceMatrix.js"
 import { keep } from "../../../lib/ext/bundle.js"
 import { postProgress } from "../../../lib/Progress.js"

@@ -36,4 +36,3 @@ export function columnFilter(matrix, cutoffPercentage) {
     // console.log('column filter done', matrix.colKeys().length - 2, 'vs', out.colKeys().length - 2)
     return out
 }
-
