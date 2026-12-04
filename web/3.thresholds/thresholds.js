@@ -14,7 +14,13 @@ export function jointThresholdDisplay(value, partialAgreement = null) {
 	};
 	return Number.isFinite(value) && value >= 0
 		? { value: `Threshold ≤ ${alleleCount(value)}`, detail: 'Agreement across both methods and all contact settings shown' }
-		: { value: 'No agreed threshold', detail: 'Compare the method tables below for details.' };
+		: { value: 'No agreed threshold', detail: 'These data and settings do not support a single genetic distance threshold across both methods and all contact settings shown.' };
+}
+
+export function thresholdCellValue(value) {
+	if (value === -1) return 'x';
+	if (value === null) return 'Never drops below cutoff';
+	return value;
 }
 
 function displayThresholds(panel, result) {
@@ -37,11 +43,15 @@ function displayThresholds(panel, result) {
 		const contactSettings = rows.map((row) => contactPathHeader(row.key.slice('c_hop_'.length)));
 		renderTable(tableContainer, title, ['Metric', ...contactSettings], fields.map((field) => [fieldLabels[field], ...rows.map((row) => {
 			const value = row[field];
-			if (field !== 'threshold') return value;
-			if (value === null) return 'Never drops below cutoff';
-			return value;
+			return field === 'threshold' ? thresholdCellValue(value) : value;
 		})]));
-		const heading = tableContainer.lastElementChild.querySelector('h3');
+		const block = tableContainer.lastElementChild;
+		if (rows.some((row) => row.threshold === -1)) {
+			const key = document.createElement('p');
+			key.textContent = 'x means connectivity was already below the cutoff at the first distance with enough patient pairs.';
+			block.append(key);
+		}
+		const heading = block.querySelector('h3');
 		const headingRow = document.createElement('div');
 		headingRow.className = 'chart-help-heading threshold-table-heading';
 		heading.before(headingRow);

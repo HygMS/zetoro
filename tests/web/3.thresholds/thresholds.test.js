@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { jointThresholdDisplay } from '../../../web/3.thresholds/thresholds.js';
+import { jointThresholdDisplay, thresholdCellValue } from '../../../web/3.thresholds/thresholds.js';
 
 test('displays agreed thresholds, including zero and singular values', () => {
 	expect(jointThresholdDisplay(0).value).toBe('Threshold ≤ 0 alleles');
@@ -7,10 +7,17 @@ test('displays agreed thresholds, including zero and singular values', () => {
 	expect(jointThresholdDisplay(3).value).toBe('Threshold ≤ 3 alleles');
 });
 
-test('directs readers to the method tables when there is no agreed threshold', () => {
+test('distinguishes method outcomes from valid allele distances', () => {
+	expect(thresholdCellValue(-1)).toBe('x');
+	expect(thresholdCellValue(null)).toBe('Never drops below cutoff');
+	expect(thresholdCellValue(0)).toBe(0);
+	expect(thresholdCellValue(7)).toBe(7);
+});
+
+test('explains when there is no agreed threshold', () => {
 	expect(jointThresholdDisplay(null)).toEqual({
 		value: 'No agreed threshold',
-		detail: 'Compare the method tables below for details.',
+		detail: 'These data and settings do not support a single genetic distance threshold across both methods and all contact settings shown.',
 	});
 });
 
