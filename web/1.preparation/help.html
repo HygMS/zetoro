@@ -1,0 +1,50 @@
+<div class="calc-canvas prep-canvas preparation-guide" id="preparation-guide" data-preparation-guide>
+	<div class="canvas-topline"><div><span class="canvas-label">PREPARATION</span><p>Prepare and filter your own files for correlation.</p></div></div>
+	<div class="guide-intro"><p>Choose your own <strong>typing file</strong> and <strong>patient stay file</strong>. The raw study files contain sensitive patient information and cannot be shared publicly. To try Zetoro with the provided study data, open <button class="start-link" type="button" data-go-to="correlation" data-step-source="coli">Correlation</button> or <button class="start-link" type="button" data-go-to="thresholds" data-step-source="coli">Thresholds</button>.</p></div>
+	<div class="guide-section">
+		<h3>Prepare two TSV files</h3>
+		<p>TSV means tab-separated text. Put the column names on the first line and use a tab between cells. Use the same <code>patientID</code> for a person in both files. IDs can repeat when a patient has several samples or stays.</p>
+		<p><strong>Example file format.</strong> In both tables, <code>pat001</code> identifies the same fictional patient. These compact illustrations show the file format. The downloads contain a separate fictional dataset with 100 patients.</p>
+		<div class="guide-input-grid">
+			<div>
+				<strong>Typing data</strong>
+				<p>Use one organism and one typing scheme per file. Use one row per bacterial sample with <code>sequenceID</code>, <code>patientID</code>, <code>sampleDate</code>, and one column per allele position from the same cgMLST typing scheme. Give every sample a unique <code>sequenceID</code>. Write dates as <code>YYYY-MM-DD</code>. Use a nonnegative whole number, <code>MISS</code>, or <code>FAIL</code> in every allele cell. <code>MISS</code> means the locus was not detected. <code>FAIL</code> means the locus was detected, but the result did not meet the criteria for an allele call.</p>
+				<p>Replace <code>allele_A</code> and the other example allele headers with your scheme’s position names. Zetoro reads every column beyond the three ID and date fields as an allele position. Leave out comments and other metadata.</p><div class="help-table-wrap"><table class="help-table" aria-label="Example typing data TSV"><thead><tr><th>sequenceID</th><th>patientID</th><th>sampleDate</th><th>allele_A</th><th>allele_B</th><th>allele_C</th><th>allele_X</th></tr></thead><tbody><tr><td>seq001</td><td>pat001</td><td>2023-03-01</td><td>12</td><td>4</td><td>8</td><td>3</td></tr><tr><td>seq002</td><td>pat002</td><td>2023-03-04</td><td>12</td><td>7</td><td>MISS</td><td>FAIL</td></tr></tbody></table></div>
+				<a class="start-link sample-tsv-download" href="../_data/_pre/demo/typing.tsv" data-example-for="typingFile" download>Download fictional typing TSV · 100 samples</a>
+			</div>
+			<div>
+				<strong>Patient stay data</strong>
+				<p>When a patient moves wards or rooms, start another row with the same <code>patientID</code> and a new <code>locationID</code>. Use one row per stay at a location. Include <code>locationID</code>, <code>patientID</code>, <code>from</code>, <code>till</code>, <code>clinic</code>, <code>ward</code>, and <code>room</code>. Give every row a unique <code>locationID</code> and write the start and end dates as <code>YYYY-MM-DD</code>. Clinic and ward values are required by default. The room column can contain blank cells.</p>
+				<div class="help-table-wrap"><table class="help-table" aria-label="Example location data TSV"><thead><tr><th>locationID</th><th>patientID</th><th>from</th><th>till</th><th>clinic</th><th>ward</th><th>room</th></tr></thead><tbody><tr><td>loc001</td><td>pat001</td><td>2023-02-28</td><td>2023-03-03</td><td>Clinic A</td><td>Ward 2</td><td>Room 14</td></tr><tr><td>loc002</td><td>pat002</td><td>2023-03-02</td><td>2023-03-06</td><td>Clinic A</td><td>Ward 2</td><td>Room 15</td></tr></tbody></table></div>
+				<a class="start-link sample-tsv-download" href="../_data/_pre/demo/stays.tsv" data-example-for="locationFile" download>Download fictional stays TSV · 113 stays</a>
+			</div>
+		</div>
+	</div>
+	<div class="guide-section">
+		<h3>Run the fictional example</h3>
+		<button class="primary-button" type="button" data-prepare-example>Use fictional data and start Preparation</button>
+		<p data-example-error role="alert" hidden></p>
+		<p>This fills both file selectors and starts Step 1 with your current settings. You can also download the two files above and select them yourself. With the defaults, all 100 samples and 113 stays pass.</p>
+		<p>Trace the first six rows of the stays file. P1 and P2 overlap in Observation Room 04. P2 later shares 3 East Room 312 with P3, who goes on to share 2 West Room 218 with P4. Compare their typing profiles: each successive pair differs at a single locus.</p>
+		<p>Continue to Step 2 and run Correlation. All distances from 0 to 30 alleles are represented among the 4,950 pairs. With up to two intermediaries, connectivity is about 58% at distances 0 and 1, falls to 18% at distance 7, and stays below 6% from distance 10 onward.</p>
+		<p>At distance 2, eight of 279 pairs first link through one intermediary, including P1 and P3. At distance 3, eight of 289 first link through two intermediaries, including P1 and P4.</p>
+		<p>Continue to Step 3 and calculate the threshold. Distance 8 is the first to fall below both cutoffs. Both methods give <strong>7 alleles</strong> under all three intermediary settings in this fictional cohort.</p>
+	</div>
+	<div class="guide-section">
+		<h3>Check which records to keep</h3>
+		<div class="guide-filter-grid">
+			<div><h4>Dates</h4><p>The study window is 1 January 2016 through 1 January 2024. Set the dates to cover your records. Both dates are inclusive. Each stay must fit entirely within the selected period. Date Checks removes records with missing, invalid, or year-4000 placeholder dates.</p></div>
+			<div><h4>Typing</h4><p>Sample completeness defaults to 90% numbered allele calls. Allele-position completeness defaults to 0%, which keeps all positions. Differences between two numbered calls always count. Combinations involving <code>MISS</code> or <code>FAIL</code> count as one difference only when selected under “Count missing and failed calls.” All five combinations start unchecked. Comparing 12 with MISS contributes zero by default or one if CALL–MISS is selected. With uncertain calls skipped, fewer positions can contribute differences. Check the exclusion counts when tightening the completeness filters.</p></div>
+			<div><h4>Locations</h4><p>Choose which location values a stay must have. A stay missing any required value is excluded from contact analysis at every level. For example, an outpatient may have a clinic and ward recorded but no room. Leave Room unselected to keep such stays; if Room is required, they are excluded. In Step 2, selecting Room defines which retained stays can establish a link.</p></div>
+			<div><h4>Privacy</h4><p>Pseudonymization consistently replaces identifiers so records can still be linked. Pseudonymization leaves dates unchanged during processing. Treat exports as potentially sensitive.</p></div>
+		</div>
+	</div>
+	<div class="guide-section">
+		<h3>Prepare data and continue</h3>
+		<p>Check the date window before running your own files. The preset ends on 1 January 2024, and a stay crossing either boundary is dropped in full. Click <strong>Prepare data</strong> to calculate genetic distances, time between sample dates, and overlap or gaps between patient stays. After the run, review how many records passed the filters. Click <strong>Continue to Step 2</strong> to use the saved result in this browser, or <strong>Download matrices ZIP</strong> to save the prepared tables for Correlation later.</p>
+	</div>
+	<div class="guide-section">
+		<h3>If the run stops</h3>
+		<p><strong>No shared patient records</strong> means no patient has both a typing record and a stay record after filtering. Check that the same <code>patientID</code> values appear in both files. If they match, check whether the date window, sample completeness, or required location fields removed those records.</p>
+	</div>
+</div>

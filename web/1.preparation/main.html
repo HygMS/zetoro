@@ -1,0 +1,47 @@
+<div class="calc-canvas prep-run-view" id="preparation-run" data-preparation-run hidden aria-live="polite">
+							<div class="canvas-topline"><div><span class="canvas-label">PREPARATION IN PROGRESS</span><p data-run-heading>Starting preparation…</p></div></div>
+							<div class="prep-summary-groups" data-preparation-summary hidden>
+								<section class="chart-card prep-summary-card" data-preparation-summary-section="source" hidden>
+									<div class="chart-title-row"><div><h3>Sources and typing range</h3><p>Counts from the loaded input files</p></div></div>
+									<div class="metric-row" data-preparation-source-metrics></div>
+								</section>
+				<section class="prep-health-tables" data-preparation-summary-section="typingHealth" hidden>
+					<section class="chart-card prep-summary-card">
+						<div class="chart-title-row"><div><h3>Samples excluded at each completeness setting</h3><p>How many samples each setting would remove</p></div></div>
+						<div data-typing-health-rows></div>
+					</section>
+					<section class="chart-card prep-summary-card">
+						<div class="chart-title-row"><div><h3>Allele positions excluded at each completeness setting</h3><p>How many positions each setting would remove</p></div></div>
+						<div data-typing-health-columns></div>
+					</section>
+				</section>
+								<section class="chart-card prep-summary-card" data-preparation-summary-section="dateFilters" hidden>
+									<div class="chart-title-row"><div><h3>Date filter removals</h3></div></div>
+									<div class="result-table-wrap" data-preparation-filter-table></div>
+								</section>
+								<section class="chart-card prep-summary-card" data-preparation-summary-section="typingFilters" hidden>
+									<div class="chart-title-row"><div><h3>Typing Filters</h3></div></div>
+									<div class="metric-row" data-preparation-typing-filter-metrics></div>
+								</section>
+								<section class="chart-card prep-summary-card" data-preparation-summary-section="locationFilters" hidden>
+									<div class="chart-title-row"><div><h3>Location Filters</h3></div></div>
+									<div class="metric-row" data-preparation-location-filter-metrics></div>
+								</section>
+								<section class="chart-card prep-summary-card" data-preparation-summary-section="privacy" hidden>
+									<div class="chart-title-row"><div><h3>Privacy</h3></div></div>
+									<div class="metric-row" data-preparation-privacy-metrics></div>
+								</section>
+								<section class="chart-card prep-summary-card" data-preparation-summary-section="matrices" hidden>
+									<div class="chart-title-row"><div><h3>Distance Matrices</h3></div></div>
+									<div class="metric-row prep-matrix-metrics" data-preparation-matrix-metrics></div>
+								</section>
+							</div>
+							<div class="chart-card analysis-chart-card" data-preparation-histogram hidden>
+								<div class="chart-title-row analysis-chart-heading"><div><div class="chart-help-heading"><h3>Typing distance histogram</h3><button class="parameter-help-trigger" type="button" data-help-content=".chart-help-content" data-help-scope=".chart-card" aria-haspopup="dialog" aria-label="Help for typing distance histogram">?</button></div><p>Number of sample pairs after preparation filters</p></div></div>
+								<template class="chart-help-content"><strong>Typing distance histogram</strong>
+									<p>Each bar counts sample pairs after the preparation filters. Its position shows the genetic distance in alleles, and its height shows how many sample pairs had that distance.</p>
+									<p>For example, a bar with a height of 100 at distance 2 means that 100 sample pairs differed by 2 alleles.</p>
+								</template>
+								<div class="analysis-chart" data-preparation-histogram-chart></div>
+							</div>
+						</div>

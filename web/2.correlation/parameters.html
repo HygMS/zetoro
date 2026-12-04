@@ -1,0 +1,65 @@
+<div class="card source-summary-card">
+	<div class="card-title-row"><div class="source-card-heading"><h3>Data source</h3><button class="filter-help" type="button" data-help-content=".section-help-content" data-help-scope=".card" aria-haspopup="dialog" aria-label="About the correlation data source">?</button></div></div>
+	<button class="selected-source-summary" type="button" data-open-source aria-haspopup="dialog" aria-controls="correlation-source-dialog"><span class="dataset-avatar source-symbol-ukm" data-source-avatar aria-hidden="true">UKM</span><span class="source-summary-copy"><strong data-source-name>MDR E. coli</strong></span></button>
+	<template class="section-help-content"><strong>Data source</strong><p>To try Correlation, choose one of the three prepared University Hospital Münster datasets. To analyze your own data, choose the Step 1 Preparation result saved in this browser if available, or upload the matrices ZIP you downloaded from Preparation. You can also upload a legacy combined TSV bundle. Once you have selected a source, click <strong>Run correlation</strong>.</p></template>
+</div>
+
+<div class="source-popup-backdrop" data-source-popup hidden>
+	<section class="source-popup" id="correlation-source-dialog" role="dialog" aria-modal="true" aria-labelledby="correlation-source-title" tabindex="-1">
+		<header class="source-popup-header"><div class="source-popup-heading"><h2 id="correlation-source-title">Choose a data source</h2><button class="source-popup-close" type="button" data-close-source aria-label="Close">×</button></div><p>Choose a study dataset or bring in a Step 1 result. Then click Run correlation.</p></header>
+		<div class="source-options" role="group" aria-label="Correlation data source">
+			<h3 class="source-group-heading">Use your own analysis</h3>
+			<div class="source-local-group" data-local-source-group hidden>
+				<button class="source-option source-option-zetoro is-unavailable" type="button" data-source="prep" data-source-status data-summary-detail="Saved locally · preparation" disabled aria-pressed="false"><span class="dataset-avatar source-symbol-zetoro" aria-hidden="true">Z</span><span class="dataset-option-copy"><strong>Use Preparation result from this browser</strong></span></button>
+				<div class="source-separator" role="separator" aria-hidden="true"></div>
+			</div>
+			<button class="source-option source-file-option" type="button" data-source="file" data-select-source-file aria-pressed="false"><span class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dataset-option-copy"><strong>Upload matrices ZIP</strong><small>Also accepts legacy TSV bundles</small></span></button>
+			<input class="source-file-input" id="correlation-source-file" name="file" type="file" accept=".zip,.tsv,application/zip,text/tab-separated-values" />
+			<div class="source-separator" role="separator" aria-hidden="true"></div>
+			<h3 class="source-group-heading">Prepared study data · University Hospital Münster (UKM)</h3>
+			<button class="source-option" type="button" data-source="mrsa" aria-pressed="false"><span class="dataset-avatar avatar-blue">UKM</span><span class="dataset-option-copy"><strong>MRSA</strong><small>Methicillin-resistant Staphylococcus aureus</small></span></button>
+			<button class="source-option is-selected" type="button" data-source="coli" aria-pressed="true"><span class="dataset-avatar">UKM</span><span class="dataset-option-copy"><strong>MDR E. coli</strong><small>Multidrug-resistant Escherichia coli</small></span></button>
+			<button class="source-option" type="button" data-source="vre" aria-pressed="false"><span class="dataset-avatar avatar-teal">UKM</span><span class="dataset-option-copy"><strong>VRE</strong><small>Vancomycin-resistant enterococci</small></span></button>
+		</div>
+	</section>
+</div>
+
+<div class="parameter-setting">
+	<div class="parameter-heading"><label for="sample-gap">Sample day gap</label></div>
+	<div class="card parameter-card">
+<div class="parameter-main"><div class="parameter-key-group"><span class="parameter-key" aria-hidden="true">s<sub>gap</sub></span><button class="parameter-help-trigger" type="button" data-help-content=".parameter-help-content" aria-label="Help for sample day gap" aria-haspopup="dialog">?</button></div><label class="parameter-value-wrap" for="sample-gap"><input class="parameter-value" id="sample-gap" name="s-gap" type="text" inputmode="numeric" data-numeric-control data-min="0" data-max="9999" aria-describedby="sample-gap-error" /><span class="parameter-unit">days</span><small class="parameter-error" id="sample-gap-error" aria-live="polite"></small></label></div>
+		<template class="parameter-help-content"><strong>Sample day gap</strong><p>Set how far apart two samples can be collected and still be compared. The study used a year to limit comparisons between samples collected far apart. The default of 365 days includes samples collected exactly 365 days apart. If several sample pairs qualify for the same two patients, the analysis uses the smallest genetic distance among them. Enter 0 to compare samples regardless of their collection dates.</p></template>
+	</div>
+</div>
+
+<div class="parameter-setting">
+	<div class="parameter-heading"><span>Contact location level</span></div>
+	<div class="card parameter-card">
+<div class="parameter-main"><div class="parameter-key-group"><span class="parameter-key" aria-hidden="true">c<sub>loc</sub></span><button class="parameter-help-trigger" type="button" data-help-content=".parameter-help-content" aria-label="Help for contact location level" aria-haspopup="dialog">?</button></div><div class="parameter-choice segmented-control"><label class="segment"><input name="c-loc" type="checkbox" value="clinic" /><span>Clinic</span></label><label class="segment"><input name="c-loc" type="checkbox" value="ward" /><span>Ward</span></label><label class="segment"><input name="c-loc" type="checkbox" value="room" /><span>Room</span></label></div></div>
+		<template class="parameter-help-content"><strong>Contact location level</strong><p>Choose which location levels the analysis compares when deciding whether two patients have a direct link. For example, suppose two patients stayed in different rooms on the same ward and their stays meet the contact day gap rule. If Ward is selected, sharing that ward counts as a link. If only Room is selected, the pair would need a qualifying stay in the same room. Clinic, Ward, and Room are all selected by default. A match at any one selected level is enough, even a shared clinic.</p></template>
+	</div>
+</div>
+
+<div class="parameter-setting">
+	<div class="parameter-heading"><label for="contact-gap">Contact day gap</label></div>
+	<div class="card parameter-card">
+<div class="parameter-main"><div class="parameter-key-group"><span class="parameter-key" aria-hidden="true">c<sub>gap</sub></span><button class="parameter-help-trigger" type="button" data-help-content=".parameter-help-content" aria-label="Help for contact day gap" aria-haspopup="dialog">?</button></div><label class="parameter-value-wrap" for="contact-gap"><input class="parameter-value" id="contact-gap" name="c-gap" type="text" inputmode="numeric" data-numeric-control data-min="-100" data-max="100" aria-describedby="contact-gap-error" /><span class="parameter-unit">days</span><small class="parameter-error" id="contact-gap-error" aria-live="polite"></small></label></div>
+		<template class="parameter-help-content"><strong>Contact day gap</strong><p>Set how close in time two stays at a shared location must be to count as a link. The default of −7 allows overlapping stays and gaps shorter than seven days. If one patient leaves six days before the other arrives, the pair qualifies. A gap of exactly seven days falls outside the limit. Set the value to 0 to require some overlap, or enter a positive value such as 2 to require more than two days of overlap.</p></template>
+	</div>
+</div>
+
+<div class="parameter-setting">
+	<div class="parameter-heading"><span>Intermediary patients</span></div>
+	<div class="card parameter-card">
+<div class="parameter-main"><div class="parameter-key-group"><span class="parameter-key" aria-hidden="true">c<sub>hop</sub></span><button class="parameter-help-trigger" type="button" data-help-content=".parameter-help-content" aria-label="Help for intermediary patients" aria-haspopup="dialog">?</button></div><div class="parameter-choice segmented-control hop-choice" role="radiogroup" aria-label="Intermediary patients"><label class="segment"><input name="c-hop" type="radio" value="0" /><span>0</span></label><label class="segment"><input name="c-hop" type="radio" value="1" /><span>1</span></label><label class="segment"><input name="c-hop" type="radio" value="2" /><span>2</span></label><label class="segment"><input name="c-hop" type="radio" value="3" /><span>3</span></label></div></div>
+		<template class="parameter-help-content"><strong>Intermediary patients</strong><p>Choose how many other patients can connect a pair. At 0, A and B need a direct link under the selected location and time rules. At 1, they can also qualify if each has a direct link to the same patient X and the path through X meets the typing tolerance. The default allows up to two patients between A and B. The maximum allows three. Compare the direct-contact curve with the broader rules to see how often intermediaries add links.</p></template>
+	</div>
+</div>
+
+<div class="parameter-setting">
+	<div class="parameter-heading"><label for="typing-tolerance">Typing tolerance</label></div>
+	<div class="card parameter-card">
+<div class="parameter-main"><div class="parameter-key-group"><span class="parameter-key" aria-hidden="true">t<sub>tol</sub></span><button class="parameter-help-trigger" type="button" data-help-content=".parameter-help-content" aria-label="Help for typing tolerance" aria-haspopup="dialog">?</button></div><label class="parameter-value-wrap" for="typing-tolerance"><input class="parameter-value" id="typing-tolerance" name="t-tol" type="text" inputmode="numeric" data-numeric-control data-min="0" data-max="50" aria-describedby="typing-tolerance-error" /><span class="parameter-unit">alleles</span><small class="parameter-error" id="typing-tolerance-error" aria-live="polite"></small></label></div>
+		<template class="parameter-help-content"><strong>Typing tolerance</strong><p>For a path through other patients, add the genetic distances along the path and compare that total with the distance between the two patients at its ends. Suppose A and B differ by 5 alleles. If A to X differs by 3 and X to B by 4, the total is 7, which is 2 above 5. This path qualifies at tolerance 2 and falls outside tolerance 1. The default is 5 alleles. Widening the tolerance admits more possible indirect paths. Direct links use only the location and time rules.</p></template>
+	</div>
+</div>

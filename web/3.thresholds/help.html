@@ -1,0 +1,45 @@
+<div class="calc-canvas analysis-help" id="thresholds-guide" data-analysis-help="thresholds">
+	<div class="canvas-topline"><div><span class="canvas-label">THRESHOLDS</span><p>Use your correlation results to estimate genetic distance thresholds in allele differences.</p></div></div>
+	<div class="guide-section">
+		<h3>Choose data and calculate thresholds</h3>
+		<p>To try this step, keep the selected study dataset and click <strong>Calculate threshold</strong>. Steps 1 and 2 are optional for this demo. For your own data, select the Correlation result saved in this browser or upload a <strong>correlation ZIP</strong> from Step 2.</p>
+		<p>This step uses the contact rules already applied in Correlation. To try different contact rules, rerun Step 2 and choose that result here.</p>
+	</div>
+	<div class="guide-section">
+		<h3>How Zetoro estimates the thresholds</h3>
+		<p>The Münster study used a minimum of 20 pairs, a median factor of 3, and a MAD factor of 7. A connectivity cutoff is the percentage of linked pairs that a distance must reach. The genetic threshold is a distance, measured in allele differences. Each distance with enough patient pairs contributes one connectivity percentage to the median and MAD. For each rule, Zetoro scans from the smallest eligible distance upward. The threshold is the last eligible distance before connectivity first drops below the rule’s cutoff.</p>
+		<ul class="guide-filter-list">
+			<li><strong>Minimum patient pairs per distance (S<sub>min</sub>)</strong> sets how many evaluated pairs a distance needs to be included. At the default of 20, a distance with exactly 20 pairs is included. Lowering the minimum admits percentages based on fewer pairs.</li>
+			<li><strong>Median factor (F<sub>med</sub>)</strong> sets the baseline-relative cutoff by multiplying the median connectivity by this factor. The default is 3. Increasing the factor raises the cutoff when median connectivity is positive.</li>
+			<li><strong>MAD factor (F<sub>MAD</sub>)</strong> sets the Hampel cutoff by multiplying the MAD by this factor and adding it to the median. MAD is the median absolute deviation, the typical amount by which connectivity differs from the median. The default factor is 7. Increasing the factor raises the cutoff when MAD is positive.</li>
+		</ul>
+	</div>
+	<div class="guide-section">
+		<h3>Worked example with fictional data</h3>
+		<p>Both methods give a threshold of <strong>1 allele</strong>. Connectivity first falls below both cutoffs at distance 3. Distance 2 has only five pairs, so 1 is the last qualifying distance. The remaining distances have a median connectivity of 6% and a MAD of 2 percentage points.</p>
+		<div class="help-table-wrap">
+			<table class="help-table" aria-label="Fictional pair counts and connectivity by distance">
+				<thead><tr><th scope="col">Distance (alleles)</th><th scope="col">Patient pairs</th><th scope="col">Pair-connectivity</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">0</th><td>100</td><td>30%</td></tr>
+					<tr><th scope="row">1</th><td>100</td><td>25%</td></tr>
+					<tr><th scope="row">2</th><td>5</td><td>Skipped</td></tr>
+					<tr><th scope="row">3</th><td>100</td><td>4%</td></tr>
+					<tr><th scope="row">4</th><td>100</td><td>5%</td></tr>
+					<tr><th scope="row">5</th><td>100</td><td>6%</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>The baseline-relative cutoff is 3 × 6% = 18%. The Hampel cutoff is 6% + 7 × 2 percentage points = 20%.</p>
+	</div>
+	<div class="guide-section">
+		<h3>Read the results</h3>
+		<p>Each results table reports an estimate for every available intermediary setting. <strong>Joint Threshold</strong> shows a value when both rules give the same threshold at every available intermediary setting. A value of −1 means connectivity is already below the cutoff at the smallest eligible distance; it is not a negative allele distance. A value of 0 is a valid threshold of zero alleles. If connectivity never drops below the cutoff, the eligible distances show no boundary.</p>
+		<p>A threshold can help prioritize cases for investigation. Establishing transmission requires additional evidence. The paper reports results from one hospital, and the estimates depend on the organism, data, and contact rules.</p>
+	</div>
+	<div class="guide-section">
+		<h3>If the run stops</h3>
+		<p>If no distance meets the minimum, every distance has fewer evaluated pairs than the setting requires. Check <strong>Minimum patient pairs per distance</strong>. If you lower it, inspect the pair counts in Correlation too, since a few pairs can produce large percentage changes.</p>
+	</div>
+	<div class="analysis-error" data-analysis-start-error hidden role="alert"></div>
+</div>

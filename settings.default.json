@@ -1,0 +1,31 @@
+{
+	"preparation": {
+		"from": "2016-01-01",
+		"till": "2024-01-01",
+		"date-required": true,
+		"row-filter": 90,
+		"column-filter": 0,
+		"distance-count": [],
+		"call-miss": 0,
+		"call-fail": 0,
+		"miss-fail": 0,
+		"miss-miss": 0,
+		"fail-fail": 0,
+		"clinic-required": true,
+		"ward-required": true,
+		"room-required": false,
+		"pseudonymize": true
+	},
+	"correlation": {
+		"s-gap": 365,
+		"c-loc": ["clinic", "ward", "room"],
+		"c-gap": -7,
+		"c-hop": 2,
+		"t-tol": 5
+	},
+	"thresholds": {
+		"s-min": 20,
+		"f-med": 3,
+		"f-mad": 7
+	}
+}

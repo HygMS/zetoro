@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "zetoro": "bun cli/zetoro.js",
+    "parameter-sweep": "bun cli/parameter-sweep.js",
+    "test:lib": "bun test tests/lib tests/web/lib",
+    "test:integration": "bun test tests/integrations"
+  }
+}

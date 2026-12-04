@@ -1,0 +1,100 @@
+<div class="card source-card">
+	<div class="card-title-row"><div class="prep-card-title"><span class="prep-section-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 7.5h6l2 2h7v8.5a1.5 1.5 0 0 1-1.5 1.5h-12a1.5 1.5 0 0 1-1.5-1.5zM4.5 7.5V5.8A1.8 1.8 0 0 1 6.3 4h4.1l2 2h5.3A1.8 1.8 0 0 1 19.5 7.8v1.7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><h3>Data sources</h3><button class="filter-help" type="button" data-help-content=".card-overview-help" data-help-scope=".card" aria-haspopup="dialog" aria-label="About data sources">?</button></div></div>
+	<template class="card-overview-help"><strong>Data sources</strong><p>Choose your own typing and stay files. Use tabs between columns and the same patient IDs in both files. The study’s original records cannot be published because they contain sensitive patient information. You can try Steps 2 and 3 with the supplied study data.</p></template>
+	<div class="prep-source-rows">
+		<div class="prep-source-row">
+			<div class="source-row-copy"><div class="source-row-label"><strong>Typing TSV</strong><button class="filter-help" type="button" data-help-content=".source-help-content" data-help-scope=".prep-source-row" aria-haspopup="dialog" aria-label="Show typing table format">?</button></div></div>
+			<button class="source-chooser upload-action" type="button" data-trigger-file-picker="typing-file" aria-label="Choose typing file">Choose</button>
+			<input class="source-file-input" id="typing-file" name="typingFile" type="file" accept=".tsv,text/tab-separated-values,text/plain" aria-label="Typing data TSV" required />
+			<template class="source-help-content"><strong>Typing TSV</strong><p>Use one organism and one typing scheme per file. Use one row per bacterial sample, with a unique <code>sequenceID</code>, the shared <code>patientID</code>, a <code>sampleDate</code> in <code>YYYY-MM-DD</code> format, and one column per allele position. Use a nonnegative whole number, <code>MISS</code>, or <code>FAIL</code> in every allele cell. <code>MISS</code> means the locus was not detected. <code>FAIL</code> means the locus was detected, but the result did not meet the criteria for an allele call.</p><p>Replace <code>allele_A</code> and the other example allele headers with your scheme’s position names. Zetoro reads every column beyond the three ID and date fields as an allele position. Leave out comments and other metadata.</p><div class="help-table-wrap"><table class="help-table" aria-label="Example typing data TSV"><thead><tr><th>sequenceID</th><th>patientID</th><th>sampleDate</th><th>allele_A</th><th>allele_B</th><th>allele_C</th><th>allele_X</th></tr></thead><tbody><tr><td>seq001</td><td>pat001</td><td>2023-03-01</td><td>12</td><td>4</td><td>8</td><td>3</td></tr><tr><td>seq002</td><td>pat002</td><td>2023-03-04</td><td>12</td><td>7</td><td>MISS</td><td>FAIL</td></tr></tbody></table></div></template>
+		</div>
+		<div class="prep-source-row">
+			<div class="source-row-copy"><div class="source-row-label"><strong>Patient stays TSV</strong><button class="filter-help" type="button" data-help-content=".source-help-content" data-help-scope=".prep-source-row" aria-haspopup="dialog" aria-label="Show location table format">?</button></div></div>
+			<button class="source-chooser upload-action" type="button" data-trigger-file-picker="location-file" aria-label="Choose location file">Choose</button>
+			<input class="source-file-input" id="location-file" name="locationFile" type="file" accept=".tsv,text/tab-separated-values,text/plain" aria-label="Location data TSV" required />
+			<template class="source-help-content"><strong>Patient stays TSV</strong><p>When a patient moves wards or rooms, start another row with the same <code>patientID</code> and a new <code>locationID</code>. Use one row per stay at a location and include all seven headers shown. Give every row a unique <code>locationID</code> and use the same <code>patientID</code> as in the typing file. Write start (<code>from</code>) and end (<code>till</code>) dates as <code>YYYY-MM-DD</code>. By default, clinic and ward need values and room can be blank.</p><div class="help-table-wrap"><table class="help-table" aria-label="Example location data TSV"><thead><tr><th>locationID</th><th>patientID</th><th>from</th><th>till</th><th>clinic</th><th>ward</th><th>room</th></tr></thead><tbody><tr><td>loc001</td><td>pat001</td><td>2023-02-28</td><td>2023-03-03</td><td>Clinic A</td><td>Ward 2</td><td>Room 14</td></tr><tr><td>loc002</td><td>pat002</td><td>2023-03-02</td><td>2023-03-06</td><td>Clinic A</td><td>Ward 2</td><td>Room 15</td></tr></tbody></table></div></template>
+		</div>
+	</div>
+	<div class="organism-row"><div class="organism-label-group"><label class="organism-label" for="germ-name">Organism name</label><button class="filter-help" type="button" data-help-content=".section-help-content" data-help-scope=".card" aria-haspopup="dialog" aria-label="About the organism name">?</button></div><input class="text-input" id="germ-name" name="germ-name" type="text" placeholder="unknown germ" /></div>
+	<template class="section-help-content"><strong>Organism name</strong><p>Enter a name such as MRSA. This optional label identifies the organism in exports and charts.</p></template>
+</div>
+
+<div class="card">
+	<div class="card-title-row"><div class="prep-card-title"><span class="prep-section-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="6" width="15" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v4M16 4v4M4.5 10h15M8 13h2m4 0h2m-8 3h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>Date filter</h3><button class="filter-help" type="button" data-help-content=".card-overview-help" data-help-scope=".card" aria-haspopup="dialog" aria-label="About date filter">?</button></div></div>
+	<template class="card-overview-help"><strong>Date filter</strong><p>Set the window to cover your records. The preset spans 1 January 2016 through 1 January 2024. A stay crossing either boundary is excluded in full.</p></template>
+	<div class="field-grid prep-date-rows">
+		<div class="date-field" data-date-group role="group" aria-labelledby="date-from-label">
+			<span class="date-caption" id="date-from-label">From <button class="date-help" type="button" data-help-content=".date-help-content" data-help-scope=".date-field" aria-haspopup="dialog" title="First date to include in the analysis" aria-label="About the start date">?</button></span>
+			<div class="date-input-wrap">
+				<label class="date-segment"><input id="date-from-day" data-suppress-settings-change data-date-part="day" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="DD" aria-label="From day" aria-describedby="date-from-error" /><span>day</span></label><span class="date-separator" aria-hidden="true">•</span>
+				<label class="date-segment"><input id="date-from-month" data-suppress-settings-change data-date-part="month" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="MM" aria-label="From month" aria-describedby="date-from-error" /><span>month</span></label><span class="date-separator" aria-hidden="true">•</span>
+				<label class="date-segment"><input id="date-from-year" data-suppress-settings-change data-date-part="year" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="YYYY" aria-label="From year" aria-describedby="date-from-error" /><span>year</span></label>
+			</div>
+			<input name="from" type="hidden" /><small class="date-error" id="date-from-error" aria-live="polite"></small>
+			<template class="date-help-content"><strong>Start date</strong><p>Samples on or after this date can be included. A stay with either date before this boundary is dropped in full. Date Checks handles missing or invalid dates.</p></template>
+		</div>
+		<div class="date-field" data-date-group role="group" aria-labelledby="date-till-label">
+			<span class="date-caption" id="date-till-label">Until <button class="date-help" type="button" data-help-content=".date-help-content" data-help-scope=".date-field" aria-haspopup="dialog" title="Last date to include in the analysis" aria-label="About the end date">?</button></span>
+			<div class="date-input-wrap">
+				<label class="date-segment"><input id="date-till-day" data-suppress-settings-change data-date-part="day" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="DD" aria-label="Until day" aria-describedby="date-till-error" /><span>day</span></label><span class="date-separator" aria-hidden="true">•</span>
+				<label class="date-segment"><input id="date-till-month" data-suppress-settings-change data-date-part="month" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="MM" aria-label="Until month" aria-describedby="date-till-error" /><span>month</span></label><span class="date-separator" aria-hidden="true">•</span>
+				<label class="date-segment"><input id="date-till-year" data-suppress-settings-change data-date-part="year" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="YYYY" aria-label="Until year" aria-describedby="date-till-error" /><span>year</span></label>
+			</div>
+			<input name="till" type="hidden" /><small class="date-error" id="date-till-error" aria-live="polite"></small>
+			<template class="date-help-content"><strong>End date</strong><p>Samples on or before this date can be included. A stay with either date after this boundary is dropped in full. Date Checks handles missing or invalid dates.</p></template>
+		</div>
+	</div>
+	<div class="date-check-row" data-date-check-row><div class="date-check-heading"><strong>Date Checks</strong><button class="date-help" type="button" data-help-content=".date-check-help-content" data-help-scope=".card" aria-haspopup="dialog" aria-label="About date checks">?</button></div><div class="date-check-control"><span class="date-check-state" data-date-check-state></span><label class="toggle"><input name="date-required" type="checkbox" aria-label="Date checks" /><i></i></label></div></div>
+	<template class="date-check-help-content"><strong>Date checks</strong><p>Keep this on to drop samples or stays with missing, invalid, or year-4000 placeholder dates. Zetoro uses dates to compare samples and find overlap between stays.</p></template>
+</div>
+
+<div class="card">
+	<div class="card-title-row"><div class="prep-card-title"><span class="prep-section-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3c0 4 10 5 10 9s-10 5-10 9M17 3c0 4-10 5-10 9s10 5 10 9M8 5h8m-7 4h6m-6 6h6m-7 4h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Typing filter</h3><button class="filter-help" type="button" data-help-content=".card-overview-help" data-help-scope=".card" aria-haspopup="dialog" aria-label="About typing filter">?</button></div></div>
+	<template class="card-overview-help"><strong>Typing filter</strong><p>Set completeness thresholds for samples and allele positions, and choose how missing and failed calls contribute to typing distances.</p></template>
+	<div class="field-grid slider-grid">
+		<div class="slider-setting">
+			<div class="slider-setting-copy"><div class="slider-setting-heading"><label for="row-filter">Sample completeness</label><button class="filter-help" type="button" data-help-content=".filter-help-content" data-help-scope=".slider-setting, .failure-setting" aria-haspopup="dialog" aria-label="Help for sample completeness">?</button></div><small class="slider-setting-description">isolates</small></div>
+			<output id="row-filter-value" for="row-filter"></output>
+			<input class="parameter-slider" id="row-filter" name="row-filter" type="range" min="0" max="100" step="1" />
+			<template class="filter-help-content"><strong>Sample completeness</strong><p>Keep a sample only if enough of its typing positions have a numbered allele call. At 90%, a sample needs numbered calls at 90 of every 100 positions.</p></template>
+		</div>
+		<div class="slider-setting">
+			<div class="slider-setting-copy"><div class="slider-setting-heading"><label for="column-filter">Allele-position completeness</label><button class="filter-help" type="button" data-help-content=".filter-help-content" data-help-scope=".slider-setting, .failure-setting" aria-haspopup="dialog" aria-label="Help for allele-position completeness">?</button></div><small class="slider-setting-description">alleles</small></div>
+			<output id="column-filter-value" for="column-filter"></output>
+			<input class="parameter-slider" id="column-filter" name="column-filter" type="range" min="0" max="100" step="1" />
+			<template class="filter-help-content"><strong>Allele-position completeness</strong><p>Keep an allele position only if enough of the remaining samples have a numbered call there. Set this to 0% to keep every position.</p></template>
+		</div>
+	</div>
+	<div class="failure-setting">
+		<div class="failure-setting-heading"><strong>Count missing and failed calls</strong><button class="filter-help" type="button" data-help-content=".filter-help-content" data-help-scope=".slider-setting, .failure-setting" aria-haspopup="dialog" aria-label="Help for missing allele calls">?</button></div>
+		<div class="parameter-choice segmented-control failure-choice" role="group" aria-label="Error combinations counted in typing distances">
+			<label class="segment"><input name="distance-count" type="checkbox" value="CALL-MISS" /><span>CALL<br />MISS</span></label>
+			<label class="segment"><input name="distance-count" type="checkbox" value="CALL-FAIL" /><span>CALL<br />FAIL</span></label>
+			<label class="segment"><input name="distance-count" type="checkbox" value="MISS-FAIL" /><span>MISS<br />FAIL</span></label>
+			<label class="segment"><input name="distance-count" type="checkbox" value="MISS-MISS" /><span>MISS<br />MISS</span></label>
+			<label class="segment"><input name="distance-count" type="checkbox" value="FAIL-FAIL" /><span>FAIL<br />FAIL</span></label>
+		</div>
+		<template class="filter-help-content"><strong>Count missing and failed calls</strong><p>When comparing two samples, each difference between numbered allele calls adds one to their distance. Select which combinations of a numbered call (<code>CALL</code>), <code>MISS</code>, and <code>FAIL</code> should also add one. All five combinations start unchecked. Comparing 12 with MISS contributes zero by default or one if CALL–MISS is selected. With uncertain calls skipped, fewer positions can contribute differences.</p></template>
+	</div>
+</div>
+
+<div class="card">
+	<div class="card-title-row"><div class="prep-card-title"><span class="prep-section-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></span><h3>Location filter</h3><button class="filter-help" type="button" data-help-content=".card-overview-help" data-help-scope=".card" aria-haspopup="dialog" aria-label="About location filter">?</button></div></div>
+	<template class="card-overview-help"><strong>Location filter</strong><p>Choose which location fields are required for stays to be included in contact comparisons.</p></template>
+	<div class="requirements-row">
+		<div class="requirements-heading"><strong>Required locations</strong><button class="filter-help" type="button" data-help-content=".section-help-content" data-help-scope=".card" aria-haspopup="dialog" aria-label="About location requirements">?</button></div>
+		<div class="parameter-choice segmented-control prep-location-choice" role="group" aria-label="Required location fields">
+			<label class="segment"><input name="clinic-required" type="checkbox" /><span>Clinic</span></label>
+			<label class="segment"><input name="ward-required" type="checkbox" /><span>Ward</span></label>
+			<label class="segment"><input name="room-required" type="checkbox" /><span>Room</span></label>
+		</div>
+	</div>
+	<template class="section-help-content"><strong>Required location values</strong><p>Choose which location fields every stay must have. A stay missing a selected value is dropped from all contact comparisons. By default, clinic and ward are required. In Step 2, selecting Room defines which retained stays can establish a link.</p></template>
+</div>
+
+<div class="card">
+	<div class="card-title-row"><div class="prep-card-title"><span class="prep-section-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 19 6v5.2c0 4.2-2.7 7.2-7 9.3-4.3-2.1-7-5.1-7-9.3V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Privacy</h3><button class="filter-help" type="button" data-help-content=".card-overview-help" data-help-scope=".card" aria-haspopup="dialog" aria-label="About privacy">?</button></div></div>
+	<template class="card-overview-help"><strong>Privacy</strong><p>Use pseudonymization to replace identifiers consistently across tables. Dates and other information remain, so treat the resulting data as potentially sensitive.</p></template>
+	<div class="toggle-row privacy-toggle-row" data-pseudonymization-row><div class="privacy-toggle-label"><strong>Pseudonymization</strong><button class="filter-help" type="button" data-help-content=".section-help-content" data-help-scope=".card" aria-haspopup="dialog" aria-label="About pseudonymization">?</button></div><div class="privacy-toggle-control"><span class="date-check-state" data-toggle-state></span><label class="toggle"><input name="pseudonymize" type="checkbox" aria-label="Pseudonymization" /><i></i></label></div></div>
+	<template class="section-help-content"><strong>Pseudonymization</strong><p>Zetoro consistently replaces patient, sample, stay, clinic, ward, and room identifiers so records still link across tables. Dates and other information remain. Treat the resulting data as potentially sensitive.</p></template>
+</div>

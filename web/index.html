@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f4f7f8" />
+		<title>Zetoro · Project overview</title>
+		<link rel="stylesheet" href="./shared/style.css?v=3" />
+		<link rel="stylesheet" href="./start/start.css" />
+		<link rel="stylesheet" href="./1.preparation/preparation.css" />
+		<link rel="stylesheet" href="./3.thresholds/thresholds.css?v=4" />
+	</head>
+	<body>
+		<div class="app-shell is-start-view">
+			<header class="topbar">
+				<div class="brand-cluster">
+					<a class="brand" href="#start" aria-label="Zetoro start page" data-go-to="start">
+						<span class="brand-mark" aria-hidden="true">
+							<svg viewBox="0 0 32 32" fill="none"><path d="M6 8.5h20L8 23.5h18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24.5" cy="8.5" r="2.5" fill="currentColor"/></svg>
+						</span>
+						<span class="brand-name">zetoro<span class="brand-version">v2</span></span>
+					</a>
+					<button class="parameter-help-trigger brand-impressum-trigger" type="button" data-open-impressum aria-haspopup="dialog" aria-controls="impressum-dialog" aria-label="Open Impressum" title="Open Impressum">i</button>
+				</div>
+				<nav class="step-nav" aria-label="Analysis steps">
+					<div class="nav-inner">
+						<button class="nav-tab" id="tab-preparation" type="button" aria-controls="panel-preparation" aria-pressed="false" data-step="preparation"><span class="nav-icon" aria-hidden="true">1</span><span class="nav-text"><strong>Preparation</strong></span></button>
+						<button class="nav-tab" id="tab-correlation" type="button" aria-controls="panel-correlation" aria-pressed="false" data-step="correlation"><span class="nav-icon" aria-hidden="true">2</span><span class="nav-text"><strong>Correlation</strong></span></button>
+						<button class="nav-tab" id="tab-thresholds" type="button" aria-controls="panel-thresholds" aria-pressed="false" data-step="thresholds"><span class="nav-icon" aria-hidden="true">3</span><span class="nav-text"><strong>Thresholds</strong></span></button>
+					</div>
+				</nav>
+			</header>
+
+			<main class="workspace" id="workspace">
+				<section class="start-page" id="panel-start" data-panel="start" aria-labelledby="start-heading">
+					<div data-start-content><div class="settings-loading">Loading project overview…</div></div>
+				</section>
+				<div data-impressum-content></div>
+				<div id="mode-panels"></div>
+			</main>
+			<div class="interaction-toast" id="interaction-toast" role="status" aria-live="polite"></div>
+		</div>
+		<script type="module" src="./shared/app.js?v=16"></script>
+	</body>
+</html>

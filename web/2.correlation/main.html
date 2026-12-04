@@ -1,0 +1,36 @@
+<div class="calc-canvas correlation-canvas analysis-results" data-analysis-results="correlation" aria-live="polite" hidden>
+	<p class="correlation-status" data-result-status role="status">Run correlation to see results for the selected source.</p>
+	<div class="analysis-error" data-analysis-error hidden role="alert"></div>
+	<div class="correlation-run-view" data-correlation-run hidden>
+		<div class="run-log-heading"><h3>Correlation processing steps</h3><span data-correlation-run-count>0 of 5 steps complete</span></div>
+		<ol class="run-log" data-correlation-run-log aria-live="polite" aria-relevant="additions"></ol>
+	</div>
+	<div data-analysis-output hidden>
+		<div class="chart-card analysis-chart-card">
+			<div class="chart-title-row analysis-chart-heading"><div><div class="chart-help-heading"><h3>Pair connectivity</h3><button class="parameter-help-trigger" type="button" data-help-content=".chart-help-content" data-help-scope=".chart-card" aria-haspopup="dialog" aria-label="Help for pair connectivity chart">?</button></div><p>Percentage of patient pairs linked with up to the selected number of intermediaries</p></div></div>
+			<template class="chart-help-content"><strong>Pair connectivity</strong>
+				<p>Each curve shows what percentage of the patient pairs at a given genetic distance can be linked under your contact rules. Take the 100 pairs at distance 2 in the histogram example. If 20 pairs shared a location at a selected level and their stays met the contact day gap rule, the direct-contact curve shows 20% at distance 2.</p>
+				<p>Read the pair count at the distance of interest, then compare the direct-contact curve with the curves allowing intermediaries. Check whether connectivity also rises at larger distances. In the UKM VRE study, 38.9% of pairs at zero alleles met the direct-contact rule and 80.9% qualified with up to two intermediaries. In the bundled VRE analysis the corresponding values are 38.9% and 81.2%. These percentages describe recorded links. Missing encounters can hide links, and shared locations can connect patients who acquired the organism independently.</p>
+				<p>If another 15 pairs qualify through one intermediary patient, the curve for up to one intermediary shows 35% at that distance. It includes the 20 direct links as well as the 15 indirect links. An indirect path must also meet the typing tolerance. The table below counts each linked pair once under its shortest qualifying path, so those same pairs appear as 20 direct and 15 with one intermediary.</p>
+			</template>
+			<div class="analysis-chart" data-result-chart="correlation"></div>
+		</div>
+		<div class="metric-row" data-result-metrics hidden></div>
+		<div class="chart-card analysis-chart-card">
+			<div class="chart-title-row analysis-chart-heading"><div><div class="chart-help-heading"><h3>Typing distance histogram</h3><button class="parameter-help-trigger" type="button" data-help-content=".chart-help-content" data-help-scope=".chart-card" aria-haspopup="dialog" aria-label="Help for typing distance histogram">?</button></div><p>Patient pairs at each genetic distance after the sample day filter</p></div></div>
+			<template class="chart-help-content"><strong>Typing distance histogram</strong>
+				<p>Each bar counts patient pairs. Its position shows the genetic distance in alleles, and its height shows how many pairs had that distance. If two patients have several sample comparisons that pass the sample day filter, the pair counts once, at the smallest qualifying distance. For example, if their samples differ by 2 alleles in one comparison and 6 in another, the pair contributes to the bar at 2.</p>
+				<p>A bar with a height of 100 at distance 2 means that 100 patient pairs had a smallest qualifying distance of 2 alleles. All 100 are included, whether or not their stays meet the contact rules.</p>
+			</template>
+			<div class="analysis-chart" data-result-chart="histogram"></div>
+		</div>
+		<div class="chart-card correlation-table-card">
+			<div class="chart-title-row analysis-chart-heading correlation-table-heading"><div><div class="chart-help-heading"><h3>Correlation counts</h3><button class="parameter-help-trigger" type="button" data-help-content=".chart-help-content" data-help-scope=".chart-card" aria-haspopup="dialog" aria-label="Help for correlation counts">?</button></div><p>Patient pair counts by genetic distance and contact path</p></div><button class="quiet-button" type="button" data-download-correlation-counts>Download as TSV</button></div>
+			<template class="chart-help-content"><strong>Correlation counts</strong>
+				<p>Each row represents a genetic distance. All pairs counts the patient pairs at that distance after the sample day filter, whether or not they meet the contact rules.</p>
+				<p>Each contact-path column counts linked pairs by their shortest qualifying path: c<sub>hop</sub>=0 means direct contact, while larger values count paths through that number of intermediary patients. The columns are not cumulative, so each linked pair is counted once.</p>
+			</template>
+			<div class="result-table-wrap" data-result-table></div>
+		</div>
+	</div>
+</div>

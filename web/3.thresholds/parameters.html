@@ -1,0 +1,49 @@
+<div class="card source-summary-card">
+	<div class="card-title-row"><div class="source-card-heading"><h3>Data source</h3><button class="filter-help" type="button" data-help-content=".section-help-content" data-help-scope=".card" aria-haspopup="dialog" aria-label="About the threshold data source">?</button></div></div>
+	<button class="selected-source-summary" type="button" data-open-source aria-haspopup="dialog" aria-controls="thresholds-source-dialog"><span class="dataset-avatar source-symbol-ukm" data-source-avatar aria-hidden="true">UKM</span><span class="source-summary-copy"><strong data-source-name>MDR E. coli</strong></span></button>
+	<template class="section-help-content"><strong>Data source</strong><p>Keep the selected study dataset to try this step. For your own data, select the Correlation result saved in this browser or upload the correlation ZIP from Step 2. Older combined TSV bundles are also supported.</p></template>
+</div>
+
+<div class="source-popup-backdrop" data-source-popup hidden>
+	<section class="source-popup" id="thresholds-source-dialog" role="dialog" aria-modal="true" aria-labelledby="thresholds-source-title" tabindex="-1">
+		<header class="source-popup-header"><div class="source-popup-heading"><h2 id="thresholds-source-title">Choose a data source</h2><button class="source-popup-close" type="button" data-close-source aria-label="Close">×</button></div><p>Choose a study dataset or bring in a Step 2 result. Then click Calculate threshold.</p></header>
+		<div class="source-options" role="group" aria-label="Threshold data source">
+			<h3 class="source-group-heading">Use your own analysis</h3>
+			<div class="source-local-group" data-local-source-group hidden>
+				<button class="source-option source-option-zetoro is-unavailable" type="button" data-source="correlation" data-source-status data-summary-detail="Saved locally · correlation" disabled aria-pressed="false"><span class="dataset-avatar source-symbol-zetoro" aria-hidden="true">Z</span><span class="dataset-option-copy"><strong>Use Correlation result from this browser</strong></span></button>
+				<div class="source-separator" role="separator" aria-hidden="true"></div>
+			</div>
+			<button class="source-option source-file-option" type="button" data-source="file" data-select-source-file aria-pressed="false"><span class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dataset-option-copy"><strong>Upload correlation ZIP</strong><small>Also accepts legacy TSV bundles</small></span></button>
+			<input class="source-file-input" id="thresholds-source-file" name="file" type="file" accept=".zip,.tsv,application/zip,text/tab-separated-values" />
+			<div class="source-separator" role="separator" aria-hidden="true"></div>
+			<h3 class="source-group-heading">Study correlation results · University Hospital Münster (UKM)</h3>
+			<button class="source-option" type="button" data-source="mrsa" aria-pressed="false"><span class="dataset-avatar avatar-blue">UKM</span><span class="dataset-option-copy"><strong>MRSA</strong><small>Methicillin-resistant Staphylococcus aureus</small></span></button>
+			<button class="source-option is-selected" type="button" data-source="coli" aria-pressed="true"><span class="dataset-avatar avatar-violet">UKM</span><span class="dataset-option-copy"><strong>MDR E. coli</strong><small>Multidrug-resistant Escherichia coli</small></span></button>
+			<button class="source-option" type="button" data-source="vre" aria-pressed="false"><span class="dataset-avatar avatar-teal">UKM</span><span class="dataset-option-copy"><strong>VRE</strong><small>Vancomycin-resistant enterococci</small></span></button>
+		</div>
+	</section>
+</div>
+
+<div class="parameter-setting">
+	<div class="parameter-heading"><label for="sample-minimum">Minimum patient pairs per distance</label></div>
+	<div class="card parameter-card">
+<div class="parameter-main"><div class="parameter-key-group"><span class="parameter-key" aria-hidden="true">S<sub>min</sub></span><button class="parameter-help-trigger" type="button" data-help-content=".parameter-help-content" aria-label="Help for minimum patient pairs per distance" aria-haspopup="dialog">?</button></div><div class="parameter-control-group"><div class="parameter-stepper" role="group" aria-label="Adjust minimum patient pairs per distance"><button class="parameter-step-button" type="button" data-step-adjust="-1" aria-label="Decrease minimum patient pairs per distance">−</button><button class="parameter-step-button" type="button" data-step-adjust="1" aria-label="Increase minimum patient pairs per distance">+</button></div><label class="parameter-value-wrap" for="sample-minimum"><input class="parameter-value" id="sample-minimum" name="s-min" type="text" inputmode="numeric" data-numeric-control data-min="0" data-max="99" aria-describedby="sample-minimum-error" /><span class="parameter-unit">pairs</span><small class="parameter-error" id="sample-minimum-error" aria-live="polite"></small></label></div></div>
+		<template class="parameter-help-content"><strong>Minimum patient pairs per distance</strong><p>Distances enter the threshold calculation only if enough patient pairs were compared at that distance. With the default minimum of 20, Zetoro skips a distance with 19 pairs and includes one with 20. Lowering the minimum admits percentages based on fewer pairs.</p></template>
+	</div>
+</div>
+
+<div class="parameter-setting">
+	<div class="parameter-heading"><label for="median-factor">Median factor</label></div>
+	<div class="card parameter-card">
+<div class="parameter-main"><div class="parameter-key-group"><span class="parameter-key" aria-hidden="true">F<sub>med</sub></span><button class="parameter-help-trigger" type="button" data-help-content=".parameter-help-content" aria-label="Help for median factor" aria-haspopup="dialog">?</button></div><div class="parameter-control-group"><div class="parameter-stepper" role="group" aria-label="Adjust median factor"><button class="parameter-step-button" type="button" data-step-adjust="-1" aria-label="Decrease median factor">−</button><button class="parameter-step-button" type="button" data-step-adjust="1" aria-label="Increase median factor">+</button></div><label class="parameter-value-wrap" for="median-factor"><input class="parameter-value" id="median-factor" name="f-med" type="text" inputmode="numeric" data-numeric-control data-min="0" data-max="99" aria-describedby="median-factor-error" /><span class="parameter-unit">×</span><small class="parameter-error" id="median-factor-error" aria-live="polite"></small></label></div></div>
+		<template class="parameter-help-content"><strong>Median factor</strong><p>Multiply typical connectivity (the median) by this factor to get the first cutoff. If the median is 4% and the factor is 3, the cutoff is 12%. Connectivity must reach or exceed the cutoff. Increasing the factor raises the cutoff when median connectivity is positive.</p></template>
+	</div>
+</div>
+
+<div class="parameter-setting">
+	<div class="parameter-heading"><label for="mad-factor">MAD factor</label></div>
+	<div class="card parameter-card">
+<div class="parameter-main"><div class="parameter-key-group"><span class="parameter-key" aria-hidden="true">F<sub>MAD</sub></span><button class="parameter-help-trigger" type="button" data-help-content=".parameter-help-content" aria-label="Help for MAD factor" aria-haspopup="dialog">?</button></div><div class="parameter-control-group"><div class="parameter-stepper" role="group" aria-label="Adjust MAD factor"><button class="parameter-step-button" type="button" data-step-adjust="-1" aria-label="Decrease MAD factor">−</button><button class="parameter-step-button" type="button" data-step-adjust="1" aria-label="Increase MAD factor">+</button></div><label class="parameter-value-wrap" for="mad-factor"><input class="parameter-value" id="mad-factor" name="f-mad" type="text" inputmode="numeric" data-numeric-control data-min="0" data-max="99" aria-describedby="mad-factor-error" /><span class="parameter-unit">×</span><small class="parameter-error" id="mad-factor-error" aria-live="polite"></small></label></div></div>
+		<template class="parameter-help-content"><strong>MAD factor</strong><p>MAD is the typical amount by which connectivity differs from the median. Multiply MAD by this factor and add it to the median. With a median of 4%, a MAD of 1 percentage point, and a factor of 7, the cutoff is 11%. Increasing the factor raises the cutoff when MAD is positive.</p></template>
+	</div>
+</div>

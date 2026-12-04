@@ -1,0 +1,23 @@
+<div class="calc-canvas analysis-help" id="correlation-guide" data-analysis-help="correlation">
+	<div class="canvas-topline"><div><span class="canvas-label">CORRELATION</span><p>See what percentage of patient pairs meet your contact rules at each genetic distance.</p></div></div>
+	<div class="guide-section">
+		<h3>Choose data and run Correlation</h3>
+		<p>To try Correlation, choose one of the three prepared University Hospital Münster datasets. To analyze your own data, choose the Step 1 Preparation result saved in this browser if available, or upload the matrices ZIP you downloaded from Preparation. You can also upload a legacy combined TSV bundle. Once you have selected a source, click <strong>Run correlation</strong>.</p>
+	</div>
+	<div class="guide-section">
+		<h3>Decide what counts as contact</h3>
+		<ul class="guide-filter-list">
+			<li><strong>Sample day gap (s<sub>gap</sub>)</strong> Set how far apart two samples can be collected and still be compared. The study used a year to limit comparisons between samples collected far apart. The default of 365 days includes samples collected exactly 365 days apart. If several sample pairs qualify for the same two patients, the analysis uses the smallest genetic distance among them. Enter 0 to compare samples regardless of their collection dates.</li>
+			<li><strong>Contact location level (c<sub>loc</sub>)</strong> Choose which location levels the analysis compares when deciding whether two patients have a direct link. For example, suppose two patients stayed in different rooms on the same ward and their stays meet the contact day gap rule. If Ward is selected, sharing that ward counts as a link. If only Room is selected, the pair would need a qualifying stay in the same room. Clinic, Ward, and Room are all selected by default. A match at any one selected level is enough, even a shared clinic.</li>
+			<li><strong>Contact day gap (c<sub>gap</sub>)</strong> Set how close in time two stays at a shared location must be to count as a link. The default of −7 allows overlapping stays and gaps shorter than seven days. If one patient leaves six days before the other arrives, the pair qualifies. A gap of exactly seven days falls outside the limit. Set the value to 0 to require some overlap, or enter a positive value such as 2 to require more than two days of overlap.</li>
+			<li><strong>Intermediary patients (c<sub>hop</sub>)</strong> Choose how many other patients can connect a pair. At 0, A and B need a direct link under the selected location and time rules. At 1, they can also qualify if each has a direct link to the same patient X and the path through X meets the typing tolerance. The default allows up to two patients between A and B. The maximum allows three. Compare the direct-contact curve with the broader rules to see how often intermediaries add links.</li>
+			<li><strong>Typing tolerance (t<sub>tol</sub>)</strong> For a path through other patients, add the genetic distances along the path and compare that total with the distance between the two patients at its ends. Suppose A and B differ by 5 alleles. If A to X differs by 3 and X to B by 4, the total is 7, which is 2 above 5. This path qualifies at tolerance 2 and falls outside tolerance 1. The default is 5 alleles. Widening the tolerance admits more possible indirect paths. Direct links use only the location and time rules.</li>
+		</ul>
+	</div>
+	<div class="guide-section">
+		<h3>Read the results and continue</h3>
+		<p>The histogram counts patient pairs at each allele distance. Each pair contributes once, at the smallest sample-pair distance that passes the sample day filter. The connectivity chart shows the percentage of those pairs that meet your contact rules.</p>
+		<p>Click <strong>Continue to Step 3</strong> to estimate thresholds from this run, or <strong>Download correlation ZIP</strong> to use the results later.</p>
+	</div>
+	<div class="analysis-error" data-analysis-start-error hidden role="alert"></div>
+</div>

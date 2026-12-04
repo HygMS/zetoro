@@ -1,0 +1,27 @@
+<div class="calc-canvas threshold-canvas analysis-results" data-analysis-results="thresholds" aria-live="polite" hidden>
+	<span data-result-status hidden></span>
+	<span data-result-badge hidden></span>
+	<div class="analysis-error" data-analysis-error hidden role="alert"></div>
+	<div data-analysis-output hidden>
+		<div class="metric-row threshold-estimate-row" data-estimate-metrics hidden></div>
+		<div class="chart-card threshold-chart analysis-chart-card">
+			<div class="chart-title-row analysis-chart-heading"><div><div class="chart-help-heading"><h3>Pair connectivity with Thresholds</h3><button class="parameter-help-trigger" type="button" data-help-content=".chart-help-content" data-help-scope=".chart-card" aria-haspopup="dialog" aria-label="Help for pair connectivity with thresholds chart">?</button></div><p>Percentage of patient pairs linked at each eligible genetic distance, shown with connectivity cutoffs and the joint threshold when available.</p></div></div>
+			<template class="chart-help-content"><strong>Pair connectivity with Thresholds</strong>
+				<p>Each curve shows the percentage of patient pairs linked under the contact rules at an eligible genetic distance. The curves represent different numbers of allowed intermediary patients. A distance is eligible when it has enough patient pairs for the selected minimum.</p>
+				<p>The horizontal lines show the baseline-relative and Hampel connectivity cutoffs for the contact settings. When both methods agree across all displayed contact settings, a vertical marker shows the joint threshold. An orange result indicates that both methods agree only over an initial range of contact settings, starting at c-hop 0. The tables below give the individual estimates. A table value of −1 means connectivity starts below the cutoff at the first eligible distance, not a negative allele distance; 0 is a valid threshold.</p>
+				<p>Recorded links can help prioritize pairs for investigation, but they do not by themselves establish transmission.</p>
+			</template>
+			<div class="analysis-chart" data-result-chart></div>
+		</div>
+		<template class="baseline-threshold-help"><strong>Baseline-relative threshold</strong>
+			<p>For each contact setting, the connectivity cutoff is the median connectivity multiplied by the selected median factor. The median uses one connectivity percentage for each eligible genetic distance, meaning a distance with enough patient pairs.</p>
+			<p>Each column allows up to the indicated number of intermediary patients. The threshold is the last eligible allele distance before connectivity first drops below the cutoff. A value of −1 means the first eligible distance is already below the cutoff; 0 is a valid threshold. If connectivity never drops below the cutoff, no boundary is found.</p>
+		</template>
+		<template class="hampel-threshold-help"><strong>Hampel threshold</strong>
+			<p>For each contact setting, the connectivity cutoff is the median connectivity plus the selected MAD factor multiplied by the median absolute deviation (MAD). MAD describes the typical difference from the median. Both use one connectivity percentage for each eligible genetic distance, meaning a distance with enough patient pairs.</p>
+			<p>Each column allows up to the indicated number of intermediary patients. The threshold is the last eligible allele distance before connectivity first drops below the cutoff. A value of −1 means the first eligible distance is already below the cutoff; 0 is a valid threshold. If connectivity never drops below the cutoff, no boundary is found.</p>
+		</template>
+		<div class="result-table-wrap" data-result-table></div>
+		<div class="metric-row threshold-summary-row" data-summary-metrics hidden></div>
+	</div>
+</div>

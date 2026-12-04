@@ -1,0 +1,68 @@
+<div class="start-hero">
+	<h1 id="start-heading">Find genetic distance thresholds for hospital surveillance</h1>
+	<p>Zetoro compares bacterial typing results with patient stay records to help you decide which cases warrant investigation for possible transmission.</p>
+	<p>The name Zetoro combines the Greek <em>zetein</em> (to seek or investigate) and <em>oros</em> (boundary or threshold).</p>
+</div>
+<div class="start-overview">
+	<div class="start-mode-grid start-path-grid" aria-label="Ways to get started">
+		<article class="start-mode-card">
+			<div><h2>Try Zetoro with study data</h2><p>You don’t need any files. Start in Step 2 to see how often patients with genetically similar samples met the location and timing rules, directly or through other patients. Or go straight to Step 3 to calculate a threshold from a study correlation result.</p></div>
+			<div class="start-path-actions">
+				<button class="start-link" type="button" data-go-to="correlation" data-step-source="coli">2 · Correlation <span aria-hidden="true">→</span></button>
+				<button class="start-link" type="button" data-go-to="thresholds" data-step-source="coli">3 · Thresholds <span aria-hidden="true">→</span></button>
+			</div>
+			<button class="study-recipe-trigger" type="button" data-open-study-recipe aria-haspopup="dialog" aria-controls="study-recipe-dialog">Reproduce the study results</button>
+			<div class="parameter-help-backdrop" data-study-recipe-backdrop hidden>
+				<section class="parameter-help-dialog study-recipe-dialog" id="study-recipe-dialog" role="dialog" aria-modal="true" aria-labelledby="study-recipe-title" tabindex="-1">
+					<header><h2 id="study-recipe-title">Reproduce the study results</h2><button class="parameter-help-close" type="button" data-close-study-recipe aria-label="Close study instructions">×</button></header>
+					<div class="parameter-help-copy study-recipe">
+				<p>These threshold results apply to the University Hospital Münster (UKM) data and the settings below. The bundled analyses reproduce the study thresholds. Some intermediate contact counts differ from the historical study tables. For UKM MDR <i>E. coli</i>, a joint threshold of 3 alleles means both methods agreed across all tested intermediary settings. Pairs with up to three observed differences can be prioritized for investigation.</p>
+				<h3>Run Thresholds with a built-in result</h3>
+				<p>Open <strong>Thresholds</strong>, then choose one of the three study datasets under <strong>Data source</strong>. Set <strong>Minimum patient pairs per distance</strong> to 20, <strong>Median factor</strong> to 3, and <strong>MAD factor</strong> to 7. Click <strong>Calculate threshold</strong> and compare the output with the table below.</p>
+				<h3>Rerun Correlation from the prepared study data</h3>
+				<p>Open <strong>Correlation</strong> and choose the same study dataset. Set <strong>Sample day gap</strong> to 365 days, select clinic, ward, and room under <strong>Contact location level</strong>, set <strong>Contact day gap</strong> to −7 days, allow up to two <strong>Intermediary patients</strong>, and set <strong>Typing tolerance</strong> to five alleles. Click <strong>Run correlation</strong>, then <strong>Continue to Step 3</strong>. Apply the Thresholds settings above.</p>
+				<div class="help-table-wrap">
+					<table class="help-table" aria-label="Expected study results with the settings above">
+						<thead><tr><th scope="col">Study dataset</th><th scope="col">Expected threshold result</th></tr></thead>
+						<tbody>
+							<tr><th scope="row">MRSA</th><td>Joint threshold of 8 alleles</td></tr>
+							<tr><th scope="row">Multidrug-resistant <em>E. coli</em></th><td>Joint threshold of 3 alleles</td></tr>
+							<tr><th scope="row">VRE</th><td>No agreed threshold. In the Direct contact column, the baseline-relative and Hampel estimates are 1 and 2 alleles, respectively.</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<h3>How the study analysis works in Zetoro</h3>
+				<ul>
+					<li><strong>Counting pairs.</strong> Zetoro first filters sample comparisons by collection date. Each distinct patient pair is counted once, at the smallest distance among its eligible sample comparisons.</li>
+					<li><strong>Qualifying contact.</strong> The contact value at a shared location must be strictly above the cutoff. At the study setting of −7 days, overlapping stays and gaps shorter than seven days pass the time rule.</li>
+					<li><strong>Estimating thresholds.</strong> With the study settings, a distance needs at least 20 evaluated patient pairs. Zetoro scans upward from the smallest eligible distance and reports the last eligible distance before connectivity falls below the criterion.</li>
+					<li><strong>Reading the study table.</strong> A value of −1 means connectivity was already below the cutoff at the first eligible distance; it is not a negative allele distance. A value of 0 is a valid threshold of zero alleles.</li>
+				</ul>
+					</div>
+				</section>
+			</div>
+		</article>
+		<article class="start-mode-card">
+			<div><h2>Analyze your own data</h2><p>Start in Step 1 with two tab-separated files: bacterial typing results and patient stay records. Use the same patient IDs in both files. The original study records contain sensitive patient-level information and cannot be published.</p></div>
+			<button class="start-link" type="button" data-go-to="preparation">1 · Preparation <span aria-hidden="true">→</span></button>
+		</article>
+	</div>
+	<section class="start-about" aria-labelledby="how-heading">
+		<h2 id="how-heading">How Zetoro uses typing and stay records</h2>
+		<p>Core-genome multilocus sequence typing (cgMLST) compares bacterial profiles at many positions in the genome. The cgMLST distance counts the positions with different allele calls. Smaller distances mean more similar profiles.</p>
+		<p>Patient stay records show whether two patients shared a location around the same time. If 20 of 100 patient pairs at a given genetic distance meet your contact rules, <em>pair-connectivity</em> at that distance is 20%.</p>
+		<ol>
+			<li><strong>Preparation</strong> checks your two files and calculates genetic distances, time between samples, and overlap or gaps between stays.</li>
+			<li><strong>Correlation</strong> shows how often patient pairs meet your contact rules at each genetic distance.</li>
+			<li><strong>Thresholds</strong> estimates where elevated connectivity drops to background levels.</li>
+		</ol>
+		<p>The study describes data extraction as a separate step. Zetoro starts after you have exported the two tables.</p>
+	</section>
+	<section class="start-about start-context" aria-labelledby="interpret-heading">
+		<h2 id="interpret-heading">What the thresholds tell you</h2>
+		<p>A distance within a threshold can help prioritize cases for investigation. Establishing transmission requires additional evidence. Missing stay records can hide links, while broad contact rules can raise background connectivity.</p>
+		<p>In the University Hospital Münster study, the estimates agreed for MRSA and multidrug-resistant <em>E. coli</em>. VRE showed less separation from background. The estimates depend on the organism, the data, and the contact rules used.</p>
+	</section>
+</div>
+<p class="start-footnote"><span class="privacy-dot" aria-hidden="true"></span> Analysis runs locally in your browser.</p>
+<p class="start-impressum-link"><button class="primary-button impressum-button" type="button" data-open-impressum aria-haspopup="dialog" aria-controls="impressum-dialog" aria-label="Open Impressum">Impressum <span aria-hidden="true">→</span></button></p>
