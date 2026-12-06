@@ -8,13 +8,19 @@ function alleleCount(value) {
 }
 
 export function jointThresholdDisplay(value, partialAgreement = null) {
-	if (partialAgreement) return {
-		value: `Threshold ≤ ${alleleCount(partialAgreement.threshold)}`,
-		detail: `Agreement across both methods up to c-hop ${partialAgreement.maxHop}`,
-	};
+	if (partialAgreement) {
+		const { threshold, maxHop } = partialAgreement;
+		const agreement = maxHop === 0
+			? 'Both methods agree for direct contact only.'
+			: `Both methods agree from direct contact through settings that allow up to ${maxHop} intermediary ${maxHop === 1 ? 'patient' : 'patients'}.`;
+		return {
+			value: `≤ ${alleleCount(threshold)}`,
+			detail: `${agreement} Use this estimate to prioritize patient pairs only within that range of contact settings. Establishing transmission requires additional evidence.`,
+		};
+	}
 	return Number.isFinite(value) && value >= 0
-		? { value: `Threshold ≤ ${alleleCount(value)}`, detail: 'Agreement across both methods and all contact settings shown' }
-		: { value: 'No agreed threshold', detail: 'These data and settings do not support a single genetic distance threshold across both methods and all contact settings shown.' };
+		? { value: `≤ ${alleleCount(value)}`, detail: 'Both methods agree across all contact settings shown. Use this estimate to prioritize patient pairs whose samples differ by this many alleles or fewer. Establishing transmission requires additional evidence.' }
+		: { value: 'No agreed threshold', detail: 'The methods and contact settings shown do not yield a shared threshold. Review the individual estimates below to see where they differ before using genetic distance to prioritize pairs.' };
 }
 
 export function thresholdCellValue(value) {
@@ -70,7 +76,7 @@ function displayThresholds(panel, result) {
 	}
 	const joint = jointThresholdDisplay(summary.jointThreshold, summary.partialAgreement);
 	renderMetrics(panel.querySelector('[data-estimate-metrics]'), [
-		Object.assign(metric('Final result', joint.value, joint.detail), { className: `metric-card joint-threshold-card${summary.partialAgreement ? ' partial-agreed-threshold' : summary.jointThreshold === null ? ' no-agreed-threshold' : ''}` }),
+		Object.assign(metric('Estimated Threshold', joint.value, joint.detail), { className: `metric-card joint-threshold-card${summary.partialAgreement ? ' partial-agreed-threshold' : summary.jointThreshold === null ? ' no-agreed-threshold' : ''}` }),
 	]);
 	panel.querySelector('[data-result-status]').textContent = `${summary.organism} · threshold estimates calculated`;
 	panel.querySelector('[data-result-badge]').textContent = 'COMPLETE';

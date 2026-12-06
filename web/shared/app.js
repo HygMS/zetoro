@@ -18,7 +18,7 @@ function showToast(message) {
 const steps = [
 	{ name: 'preparation', folder: '1.preparation', initialize: async (panel) => (await import('../1.preparation/preparation.js?v=8')).initializePreparation(panel, showToast) },
 	{ name: 'correlation', folder: '2.correlation', initialize: async () => (await import('../2.correlation/correlation.js?v=15')).initializeCorrelation() },
-	{ name: 'thresholds', folder: '3.thresholds', initialize: async (panel) => (await import('../3.thresholds/thresholds.js?v=25')).initializeThresholds(panel) },
+	{ name: 'thresholds', folder: '3.thresholds', initialize: async (panel) => (await import('../3.thresholds/thresholds.js?v=26')).initializeThresholds(panel) },
 ];
 
 function wireStepGuide(panel, main, step) {

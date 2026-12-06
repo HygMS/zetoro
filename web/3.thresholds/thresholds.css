@@ -9,6 +9,7 @@
 .threshold-canvas .joint-threshold-card.partial-agreed-threshold{border-color:#e3c39b;border-left-color:#d58b39;background:linear-gradient(110deg,#fff1df,#fdfaf6 75%);box-shadow:0 4px 18px rgba(151,105,49,.1)}
 .threshold-canvas .threshold-estimate-row{grid-template-columns:minmax(0,1fr)}
 .threshold-canvas .joint-threshold-card strong{font-size:clamp(26px,3vw,38px);line-height:1.2}
+.threshold-canvas .joint-threshold-card small{max-width:70ch;margin-top:var(--space-2);font-size:var(--type-secondary);line-height:1.5;color:#465e64}
 .parameter-control-group{display:flex;align-items:center;gap:8px}
 .parameter-stepper{display:flex;align-items:center;gap:4px}
 .parameter-step-button{width:25px;height:25px;padding:0;border:1px solid #dce7e9;border-radius:6px;background:#fff;color:#4d7a89;font-size:15px;font-weight:600;line-height:1;cursor:pointer}
