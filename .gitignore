@@ -1,2 +1,5 @@
 .DS_Store
-_data
+/_data/*
+!/_data/_pre/
+/_data/_pre/*
+!/_data/_pre/demo/

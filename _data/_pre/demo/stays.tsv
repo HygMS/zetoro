@@ -1,0 +1,114 @@
+locationID	patientID	from	till	clinic	ward	room
+L1	P1	2023-02-01	2023-02-03	Emergency Medicine	Emergency Observation Unit	Observation Room 04
+L2	P2	2023-02-01	2023-02-03	Emergency Medicine	Emergency Observation Unit	Observation Room 04
+L3	P2	2023-02-05	2023-02-07	General Internal Medicine	Acute Medical Ward 3 East	3 East Room 312
+L4	P3	2023-02-05	2023-02-07	General Internal Medicine	Acute Medical Ward 3 East	3 East Room 312
+L5	P3	2023-02-09	2023-02-11	Geriatric Medicine	Geriatric Rehabilitation Ward 2 West	2 West Room 218
+L6	P4	2023-02-09	2023-02-11	Geriatric Medicine	Geriatric Rehabilitation Ward 2 West	2 West Room 218
+L7	P5	2023-08-24	2023-08-27	Cardiology	Coronary Care	Coronary Care Room 214
+L8	P6	2023-02-14	2023-02-18	Cardiology	Coronary Care	Coronary Care Room 214
+L9	P7	2023-05-07	2023-05-11	General Surgery	Upper GI Surgery	Upper GI Surgery Room 313
+L10	P8	2023-04-13	2023-04-18	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 414
+L11	P9	2023-06-02	2023-06-08	General Surgery	Upper GI Surgery	Upper GI Surgery Room 311
+L12	P10	2023-06-02	2023-06-05	General Surgery	Upper GI Surgery	Upper GI Surgery Room 315
+L13	P11	2023-02-02	2023-02-04	Emergency Medicine	Emergency Observation Unit	Observation Room 04
+L14	P11	2023-02-15	2023-02-18	Cardiology	Cardiac Step-down	Cardiac Step-down Room 211
+L15	P12	2023-07-27	2023-07-31	Neurology	Acute Neurology	Acute Neurology Room 514
+L16	P13	2023-05-10	2023-05-15	General Surgery	Surgical Admissions	Surgical Admissions Room 312
+L17	P14	2023-08-23	2023-08-29	Cardiology	Coronary Care	Coronary Care Room 210
+L18	P15	2023-04-09	2023-04-14	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 415
+L19	P16	2023-04-12	2023-04-15	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 415
+L20	P17	2023-04-12	2023-04-15	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 410
+L21	P18	2023-04-09	2023-04-12	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 415
+L22	P19	2023-04-09	2023-04-12	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 413
+L23	P20	2023-04-09	2023-04-12	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 413
+L24	P21	2023-07-26	2023-08-01	Neurology	Acute Neurology	Acute Neurology Room 510
+L25	P22	2023-07-02	2023-07-08	Neurology	Stroke Unit	Stroke Unit Room 515
+L26	P23	2023-02-15	2023-02-19	Cardiology	Cardiac Step-down	Cardiac Step-down Room 213
+L27	P24	2023-04-15	2023-04-19	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 411
+L28	P25	2023-02-15	2023-02-21	Cardiology	Coronary Care	Coronary Care Room 212
+L29	P26	2023-03-17	2023-03-22	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 414
+L30	P27	2023-07-26	2023-07-31	Neurology	Stroke Unit	Stroke Unit Room 515
+L31	P28	2023-04-13	2023-04-17	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 410
+L32	P29	2023-07-26	2023-07-30	Neurology	Acute Neurology	Acute Neurology Room 512
+L33	P30	2023-06-05	2023-06-11	General Surgery	Surgical Admissions	Surgical Admissions Room 312
+L34	P31	2023-04-12	2023-04-16	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 415
+L35	P32	2023-02-18	2023-02-24	Cardiology	Cardiac Step-down	Cardiac Step-down Room 211
+L36	P33	2023-06-02	2023-06-07	General Surgery	Upper GI Surgery	Upper GI Surgery Room 315
+L37	P34	2023-04-14	2023-04-17	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 412
+L38	P34	2023-04-17	2023-04-19	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 413
+L39	P35	2023-02-15	2023-02-18	Cardiology	Coronary Care	Coronary Care Room 214
+L40	P36	2023-04-15	2023-04-18	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 414
+L41	P36	2023-04-18	2023-04-20	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 413
+L42	P37	2023-06-06	2023-06-12	General Surgery	Upper GI Surgery	Upper GI Surgery Room 311
+L43	P38	2023-07-30	2023-08-02	Neurology	Stroke Unit	Stroke Unit Room 513
+L44	P39	2023-07-26	2023-07-30	Neurology	Acute Neurology	Acute Neurology Room 514
+L45	P40	2023-07-31	2023-08-04	Neurology	Stroke Unit	Stroke Unit Room 511
+L46	P40	2023-08-04	2023-08-06	Neurology	Acute Neurology	Acute Neurology Room 510
+L47	P41	2023-06-05	2023-06-09	General Surgery	Surgical Admissions	Surgical Admissions Room 310
+L48	P42	2023-04-13	2023-04-19	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 411
+L49	P43	2023-06-07	2023-06-11	General Surgery	Upper GI Surgery	Upper GI Surgery Room 315
+L50	P44	2023-02-02	2023-02-04	Emergency Medicine	Emergency Observation Unit	Observation Room 04
+L51	P44	2023-02-18	2023-02-23	Cardiology	Cardiac Step-down	Cardiac Step-down Room 211
+L52	P45	2023-07-01	2023-07-04	Neurology	Stroke Unit	Stroke Unit Room 511
+L53	P46	2023-06-04	2023-06-07	General Surgery	Upper GI Surgery	Upper GI Surgery Room 311
+L54	P47	2023-06-07	2023-06-10	General Surgery	Upper GI Surgery	Upper GI Surgery Room 313
+L55	P48	2023-04-12	2023-04-17	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 415
+L56	P49	2023-02-02	2023-02-04	Emergency Medicine	Emergency Observation Unit	Observation Room 04
+L57	P49	2023-02-16	2023-02-22	Cardiology	Coronary Care	Coronary Care Room 212
+L58	P50	2023-05-06	2023-05-12	General Surgery	Upper GI Surgery	Upper GI Surgery Room 313
+L59	P51	2023-04-09	2023-04-14	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 415
+L60	P52	2023-05-08	2023-05-14	General Surgery	Surgical Admissions	Surgical Admissions Room 314
+L61	P53	2023-04-09	2023-04-15	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 413
+L62	P54	2023-04-11	2023-04-14	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 411
+L63	P54	2023-04-14	2023-04-16	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 412
+L64	P55	2023-02-14	2023-02-18	Cardiology	Cardiac Step-down	Cardiac Step-down Room 213
+L65	P56	2023-08-22	2023-08-28	Cardiology	Coronary Care	Coronary Care Room 214
+L66	P57	2023-08-01	2023-08-07	Neurology	Acute Neurology	Acute Neurology Room 510
+L67	P58	2023-04-13	2023-04-16	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 412
+L68	P59	2023-02-20	2023-02-24	Cardiology	Coronary Care	Coronary Care Room 210
+L69	P60	2023-07-30	2023-08-04	Neurology	Acute Neurology	Acute Neurology Room 512
+L70	P61	2023-02-14	2023-02-19	Cardiology	Coronary Care	Coronary Care Room 210
+L71	P62	2023-06-03	2023-06-07	General Surgery	Surgical Admissions	Surgical Admissions Room 310
+L72	P63	2023-05-10	2023-05-15	General Surgery	Upper GI Surgery	Upper GI Surgery Room 315
+L73	P64	2023-07-28	2023-07-31	Neurology	Stroke Unit	Stroke Unit Room 515
+L74	P65	2023-03-17	2023-03-21	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 414
+L75	P66	2023-07-26	2023-07-29	Neurology	Stroke Unit	Stroke Unit Room 515
+L76	P67	2023-06-08	2023-06-14	General Surgery	Upper GI Surgery	Upper GI Surgery Room 311
+L77	P68	2023-04-15	2023-04-20	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 414
+L78	P69	2023-04-13	2023-04-17	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 411
+L79	P70	2023-07-29	2023-08-04	Neurology	Acute Neurology	Acute Neurology Room 512
+L80	P70	2023-08-04	2023-08-06	Neurology	Stroke Unit	Stroke Unit Room 515
+L81	P71	2023-03-15	2023-03-21	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 412
+L82	P72	2023-07-30	2023-08-05	Neurology	Stroke Unit	Stroke Unit Room 513
+L83	P73	2023-02-14	2023-02-19	Cardiology	Coronary Care	Coronary Care Room 212
+L84	P74	2023-07-27	2023-08-01	Neurology	Acute Neurology	Acute Neurology Room 512
+L85	P75	2023-06-06	2023-06-10	General Surgery	Surgical Admissions	Surgical Admissions Room 314
+L86	P75	2023-06-10	2023-06-12	General Surgery	Upper GI Surgery	Upper GI Surgery Room 311
+L87	P76	2023-07-01	2023-07-04	Neurology	Stroke Unit	Stroke Unit Room 515
+L88	P77	2023-02-19	2023-02-23	Cardiology	Cardiac Step-down	Cardiac Step-down Room 213
+L89	P77	2023-02-23	2023-02-25	Cardiology	Coronary Care	Coronary Care Room 210
+L90	P78	2023-06-07	2023-06-11	General Surgery	Upper GI Surgery	Upper GI Surgery Room 313
+L91	P79	2023-06-06	2023-06-12	General Surgery	Upper GI Surgery	Upper GI Surgery Room 315
+L92	P80	2023-06-08	2023-06-11	General Surgery	Upper GI Surgery	Upper GI Surgery Room 311
+L93	P81	2023-07-31	2023-08-03	Neurology	Stroke Unit	Stroke Unit Room 511
+L94	P82	2023-06-08	2023-06-11	General Surgery	Upper GI Surgery	Upper GI Surgery Room 313
+L95	P83	2023-06-08	2023-06-14	General Surgery	Upper GI Surgery	Upper GI Surgery Room 315
+L96	P84	2023-02-17	2023-02-23	Cardiology	Cardiac Step-down	Cardiac Step-down Room 215
+L97	P85	2023-07-31	2023-08-03	Neurology	Acute Neurology	Acute Neurology Room 510
+L98	P86	2023-02-17	2023-02-20	Cardiology	Cardiac Step-down	Cardiac Step-down Room 215
+L99	P87	2023-04-12	2023-04-18	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 412
+L100	P88	2023-04-11	2023-04-15	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 413
+L101	P89	2023-04-13	2023-04-19	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 415
+L102	P90	2023-04-09	2023-04-14	Orthopaedic Surgery	Joint Replacement	Joint Replacement Room 411
+L103	P91	2023-07-28	2023-08-03	Neurology	Acute Neurology	Acute Neurology Room 510
+L104	P92	2023-06-07	2023-06-12	General Surgery	Upper GI Surgery	Upper GI Surgery Room 315
+L105	P93	2023-06-07	2023-06-13	General Surgery	Surgical Admissions	Surgical Admissions Room 310
+L106	P94	2023-07-29	2023-08-01	Neurology	Stroke Unit	Stroke Unit Room 511
+L107	P95	2023-02-16	2023-02-19	Cardiology	Cardiac Step-down	Cardiac Step-down Room 215
+L108	P96	2023-02-15	2023-02-18	Cardiology	Coronary Care	Coronary Care Room 210
+L109	P97	2023-06-02	2023-06-05	General Surgery	Surgical Admissions	Surgical Admissions Room 314
+L110	P98	2023-04-11	2023-04-15	Orthopaedic Surgery	Orthopaedic Trauma	Orthopaedic Trauma Room 412
+L111	P99	2023-07-26	2023-08-01	Neurology	Stroke Unit	Stroke Unit Room 511
+L112	P100	2023-06-07	2023-06-11	General Surgery	Upper GI Surgery	Upper GI Surgery Room 315
+L113	P100	2023-06-11	2023-06-13	General Surgery	Surgical Admissions	Surgical Admissions Room 312
